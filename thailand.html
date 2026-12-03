@@ -1,0 +1,384 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thailand | Travels</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: #33283a;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding: 18px 6%;
+            background: white;
+            box-shadow: 0 2px 10px #ddd;
+        }
+
+        .brand {
+            font-size: 28px;
+            font-weight: bold;
+            color: #2B124C;
+            text-decoration: none;
+        }
+
+        .brand span {
+            color: #800033;
+        }
+
+        .navlinks {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .navlinks a {
+            color: #333;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .navlinks a:hover {
+            color: #800033;
+        }
+
+        /* Hero Section */
+        .heading {
+            text-align: center;
+            padding: 110px 20px;
+            color: white;
+            background:
+                linear-gradient(
+                    120deg,
+                    rgba(43, 18, 76, 0.70),
+                    rgba(128, 0, 51, 0.60)
+                ),
+                url("https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=1600&q=85");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .heading h1 {
+            font-size: 48px;
+            margin: 10px 0;
+        }
+
+        .heading p {
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        /* Main Content */
+        main {
+            max-width: 1150px;
+            margin: auto;
+            padding: 35px 20px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #542078;
+        }
+
+        .intro {
+            text-align: center;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        /* Top Places to Visit */
+        .places {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .card {
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 5px 18px #ddd;
+            background: white;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .card-content {
+            padding: 18px;
+        }
+
+        .card h3 {
+            color: #542078;
+        }
+
+        .card p {
+            line-height: 1.6;
+        }
+
+        /* Travel Information */
+        .info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 35px;
+        }
+
+        .info-card {
+            padding: 22px;
+            border-radius: 12px;
+            background: #f8f3fa;
+        }
+
+        .info-card h3 {
+            color: #542078;
+        }
+
+        .info-card li,
+        .info-card p {
+            line-height: 1.8;
+        }
+
+        /* Contact Section */
+        .contact {
+            margin-top: 35px;
+            padding: 30px;
+            text-align: center;
+            color: white;
+            border-radius: 14px;
+            background: linear-gradient(
+                120deg,
+                #2B124C,
+                #792D91,
+                #D32FA5
+            );
+        }
+
+        .contact h2 {
+            color: white;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 12px 22px;
+            margin-top: 10px;
+            background: white;
+            color: #542078;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 5px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 20px;
+            padding: 22px;
+            text-align: center;
+            background: #2e1538;
+            color: white;
+            line-height: 1.8;
+        }
+
+        footer a {
+            color: #f2c7e7;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 760px) {
+            .navbar {
+                flex-direction: column;
+            }
+
+            .places,
+            .info {
+                grid-template-columns: 1fr;
+            }
+
+            .heading {
+                padding: 80px 20px;
+            }
+
+            .heading h1 {
+                font-size: 34px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a class="brand" href="WADproject.php">Tra<span>vels</span></a>
+
+        <div class="navlinks">
+            <a href="WADproject.php">Home</a>
+            <a href="packages.php">Packages</a>
+            <a href="WADTravelsCategories.html">Categories</a>
+            <a href="WADTravelsContact.php">Contact</a>
+            <a href="about.html">About Us</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="heading">
+        <p>EXPLORE THE WORLD WITH TRAVELS</p>
+        <h1>Discover Thailand</h1>
+        <p>Explore tropical islands, golden temples and vibrant markets.</p>
+    </header>
+
+    <main>
+
+        <!-- Introduction -->
+        <h2>Welcome to Thailand</h2>
+
+        <p class="intro">
+            Thailand is famous for its tropical beaches, golden temples,
+            beautiful islands and rich cultural traditions. Discover its
+            lively cities, peaceful mountains and delicious local cuisine.
+        </p>
+
+        <!-- Top Places -->
+        <h2>Top Places to Visit</h2>
+
+        <div class="places">
+
+            <div class="card">
+                <img
+                    src="https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=800&q=80"
+                    alt="Bangkok">
+
+                <div class="card-content">
+                    <h3>Bangkok</h3>
+                    <p>
+                        Discover ornate temples, lively markets, beautiful
+                        architecture and exciting city attractions.
+                    </p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img
+                    src="https://images.unsplash.com/photo-1537953773345-d172ccf13cf1?auto=format&fit=crop&w=800&q=80"
+                    alt="Phuket">
+
+                <div class="card-content">
+                    <h3>Phuket</h3>
+                    <p>
+                        Relax on tropical beaches, explore scenic coastal
+                        viewpoints and enjoy beautiful island scenery.
+                    </p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img
+                    src="https://images.unsplash.com/photo-1519451241324-20b4ea2c4220?auto=format&fit=crop&w=800&q=80"
+                    alt="Chiang Mai">
+
+                <div class="card-content">
+                    <h3>Chiang Mai</h3>
+                    <p>
+                        Explore historic temples, traditional local crafts
+                        and the beautiful surrounding mountains.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Travel Information -->
+        <div class="info">
+
+            <div class="info-card">
+                <h3>Local Food to Try</h3>
+                <ul>
+                    <li>Pad Thai</li>
+                    <li>Tom Yum Soup</li>
+                    <li>Mango Sticky Rice</li>
+                    <li>Green Curry</li>
+                </ul>
+            </div>
+
+            <div class="info-card">
+                <h3>Best Time to Visit</h3>
+                <p>
+                    November to February is generally a popular period
+                    for cooler and drier weather in many parts of Thailand.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <h3>Sample 5-Day Plan</h3>
+                <ol>
+                    <li>Explore Bangkok and its famous temples.</li>
+                    <li>Visit local markets and shopping streets.</li>
+                    <li>Travel to Phuket and enjoy tropical beaches.</li>
+                    <li>Discover Chiang Mai and its historic temples.</li>
+                    <li>Enjoy Thai food and local shopping.</li>
+                </ol>
+            </div>
+
+            <div class="info-card">
+                <h3>Travel Tips</h3>
+                <ul>
+                    <li>Carry light and comfortable clothing.</li>
+                    <li>Respect temple dress codes.</li>
+                    <li>Check seasonal weather before travelling.</li>
+                    <li>Keep cash for local markets and small shops.</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- Contact Section -->
+        <div class="contact">
+            <h2>Ready to Explore Thailand?</h2>
+            <p>Plan your next journey with Travels.</p>
+            <a href="WADTravelsContact.php" class="button">Contact Us</a>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>
+            <strong>Travels</strong> — Explore beautiful destinations around the world.
+        </p>
+
+        <p>&copy; 2026 Travels. All rights reserved.</p>
+
+        <a href="WADproject.php">Back to Home</a>
+    </footer>
+
+</body>
+</html>

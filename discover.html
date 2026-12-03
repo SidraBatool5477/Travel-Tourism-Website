@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Discover Destinations | Travels</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            background: #f8f5fb;
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar {
+            background: white;
+            padding: 15px 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .navbar-brand {
+            color: #2B124C;
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        .nav-link {
+            color: #333;
+    font-size: 15px;
+    font-weight: bold;
+        }
+
+        .nav-link:hover {
+            color: rgb(128,0,51);
+        }
+
+        .hero {
+            padding: 65px 20px;
+            text-align: center;
+            color: white;
+            background: linear-gradient(120deg, #2B124C, #792D91, #D32FA5);
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            font-weight: bold;
+        }
+
+        .hero p {
+            font-size: 17px;
+        }
+
+        .search-box {
+            max-width: 650px;
+            margin: 25px auto 0;
+        }
+
+        .search-box input,
+        .search-box select {
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        .section-title {
+            text-align: center;
+            color: #50145f;
+            font-weight: bold;
+            margin: 40px 0 25px;
+        }
+
+        .country-card {
+            height: 100%;
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .country-card:hover {
+            transform: translateY(-7px);
+        }
+
+        .country-card img {
+            height: 210px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .country-card .card-title {
+            color: #651b78;
+            font-weight: bold;
+        }
+
+        .country-card .btn {
+            background: rgb(128,0,51);
+            color: white;
+            border: none;
+        }
+
+        .country-card .btn:hover {
+            background: #792D91;
+        }
+
+        #noResults {
+            display: none;
+            text-align: center;
+            padding: 30px;
+            color: #792D91;
+            font-size: 18px;
+        }
+
+        footer {
+            margin-top: 50px;
+            padding: 22px;
+            background: #2B124C;
+            color: white;
+            text-align: center;
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="WADproject.php">Tra<span style="color: rgb(128, 0, 51)">vels</span></a>
+
+        <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse" data-bs-target="#navbarLinks">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarLinks">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="WADproject.php">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" href="discover.html">Discover</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="packages.php">Packages</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="WADTravelsCategories.html">Categories</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="WADTravelsContact.php">Contact</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="about.html">About Us</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<section class="hero">
+    <h1>Discover the World</h1>
+    <p>Explore beautiful countries and plan your next adventure.</p>
+
+    <div class="search-box row g-2">
+        <div class="col-md-7">
+            <input type="text" id="searchInput" class="form-control"
+                placeholder="Search for a country...">
+        </div>
+
+        <div class="col-md-5">
+            <select id="continentFilter" class="form-select">
+                <option value="all">All Continents</option>
+                <option value="asia">Asia</option>
+                <option value="europe">Europe</option>
+                <option value="africa">Africa</option>
+                <option value="north-america">North America</option>
+                <option value="oceania">Oceania</option>
+                <option value="south-america">South America</option>
+            </select>
+        </div>
+    </div>
+</section>
+
+<div class="container py-3">
+    <h2 class="section-title">Explore Popular Countries</h2>
+
+    <div class="row g-4" id="countryList">
+
+        <div class="col-sm-6 col-lg-4 country-item" data-continent="asia">
+            <div class="card country-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQzpP3gsxN6G1dhkVsFUFte-H4beW_fLfwdZhAFSjUVqA&s=10" alt="Pakistan">
+                <div class="card-body">
+                    <h5 class="card-title">Pakistan</h5>
+                    <p>Discover mountains, historical landmarks, and rich culture.</p>
+                    <a href="pakistan.html" class="btn">View Details</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 country-item" data-continent="asia">
+            <div class="card country-card">
+                <img src="https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&fit=crop&w=800&q=80" alt="Japan">
+                <div class="card-body">
+                    <h5 class="card-title">Japan</h5>
+                    <p>Experience traditional temples, modern cities, and gardens.</p>
+                    <a href="japan.html" class="btn">View Details</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 country-item" data-continent="asia">
+            <div class="card country-card">
+                <img src="https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=800&q=80" alt="Thailand">
+                <div class="card-body">
+                    <h5 class="card-title">Thailand</h5>
+                    <p>Enjoy tropical beaches, temples, and delicious food.</p>
+                    <a href="thailand.html" class="btn">View Details</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 country-item" data-continent="asia">
+            <div class="card country-card">
+                <img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=800&q=80" alt="India">
+                <div class="card-body">
+                    <h5 class="card-title">India</h5>
+                    <p>Visit famous monuments, colorful markets, and historic cities.</p>
+                    <a href="india.html" class="btn">View Details</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 country-item" data-continent="asia">
+            <div class="card country-card">
+                <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=800&q=80" alt="Turkey">
+                <div class="card-body">
+                    <h5 class="card-title">Turkey</h5>
+                    <p>Explore Istanbul, historic architecture, and beautiful coastlines.</p>
+                    <a href="turkiye.html" class="btn">View Details</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 country-item" data-continent="asia">
+            <div class="card country-card">
+                <img src="https://images.unsplash.com/photo-1512632578888-169bbbc64f33?auto=format&fit=crop&w=800&q=80" alt="China">
+                <div class="card-body">
+                    <h5 class="card-title">China</h5>
+                    <p>Discover the Great Wall, ancient history, and vibrant cities.</p>
+                    <a href="china.html" class="btn">View Details</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 country-item" data-continent="europe">
+            <div class="card country-card">
+                <img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=800&q=80" alt="France">
+                <div class="card-body">
+                    <h5 class="card-title">France</h5>
+                    <p>Enjoy Paris, art, famous landmarks, and French cuisine.</p>
+                    <a href="france.html" class="btn">View Details</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 country-item" data-continent="europe">
+            <div class="card country-card">
+                <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=800&q=80" alt="Italy">
+                <div class="card-body">
+                    <h5 class="card-title">Italy</h5>
+                    <p>See historic cities, beautiful coastlines, and famous landmarks.</p>
+                    <a href="italy.html" class="btn">View Details</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 country-item" data-continent="africa">
+            <div class="card country-card">
+                <img src="https://images.unsplash.com/photo-1539768942893-daf53e448371?auto=format&fit=crop&w=800&q=80" alt="Egypt">
+                <div class="card-body">
+                    <h5 class="card-title">Egypt</h5>
+                    <p>Explore the pyramids, ancient history, and the Nile River.</p>
+                    <a href="egypt.html" class="btn">View Details</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 country-item" data-continent="north-america">
+            <div class="card country-card">
+                <img src="https://images.unsplash.com/photo-1517935706615-2717063c2225?auto=format&fit=crop&w=800&q=80" alt="Canada">
+                <div class="card-body">
+                    <h5 class="card-title">Canada</h5>
+                    <p>Enjoy peaceful lakes, mountains, forests, and lively cities.</p>
+                    <a href="canada.html" class="btn">View Details</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 country-item" data-continent="oceania">
+            <div class="card country-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSEYCe64rE3IlqWakUFWmDkZ0ckD4MZY7pszHDAkBGc0w&s=10" alt="Australia">
+                <div class="card-body">
+                    <h5 class="card-title">Australia</h5>
+                    <p>Discover beaches, unique wildlife, and the Sydney Opera House.</p>
+                    <a href="australlia.html" class="btn">View Details</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-4 country-item" data-continent="south-america">
+            <div class="card country-card">
+                <img src="https://images.unsplash.com/photo-1483729558449-99ef09a8c325?auto=format&fit=crop&w=800&q=80" alt="Brazil">
+                <div class="card-body">
+                    <h5 class="card-title">Brazil</h5>
+                    <p>Experience tropical landscapes, lively culture, and beaches.</p>
+                    <a href="brazil.html" class="btn">View Details</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <p id="noResults">No countries found. Try another search.</p>
+</div>
+
+<footer>
+    <p class="mb-0">© 2026 Travels | Explore the World with Us</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    const searchInput = document.getElementById("searchInput");
+    const continentFilter = document.getElementById("continentFilter");
+    const countryItems = document.querySelectorAll(".country-item");
+    const noResults = document.getElementById("noResults");
+
+    function filterCountries() {
+        const searchText = searchInput.value.toLowerCase().trim();
+        const selectedContinent = continentFilter.value;
+        let visibleCount = 0;
+
+        countryItems.forEach(function(item) {
+            const countryName = item.querySelector(".card-title").textContent.toLowerCase();
+            const continent = item.dataset.continent;
+
+            const matchesName = countryName.includes(searchText);
+            const matchesContinent =
+                selectedContinent === "all" || continent === selectedContinent;
+
+            if (matchesName && matchesContinent) {
+                item.style.display = "";
+                visibleCount++;
+            } else {
+                item.style.display = "none";
+            }
+        });
+
+        noResults.style.display = visibleCount === 0 ? "block" : "none";
+    }
+
+    searchInput.addEventListener("input", filterCountries);
+    continentFilter.addEventListener("change", filterCountries);
+</script>
+
+</body>
+</html>

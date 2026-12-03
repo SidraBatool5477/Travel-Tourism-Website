@@ -1,0 +1,1372 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>About Us | Ticket Plan</title>
+    <style>
+
+/* General Styling */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: #333;
+    background-color: #ffffff;
+    line-height: 1.6;
+}
+
+
+/* Navbar */
+
+.navbar {
+    background-color: white;
+    padding: 10px 4%;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.navbar .container-fluid {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar-brand {
+    color: #2a1333;
+    font-size: 30px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.navbar-brand span {
+    color: rgb(128, 0, 51);
+}
+
+.navbar-brand:hover {
+    color: #2a1333;
+}
+
+.navbar .nav {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-item {
+    list-style: none;
+}
+
+.nav-item .nav-link {
+    display: block;
+    text-decoration: none;
+    color: #333;
+    font-size: 15px;
+    font-weight: bold;
+    margin-left: 15px;
+    padding: 8px 5px;
+}
+
+.nav-item .nav-link:hover,
+.nav-item .nav-link.active {
+    color: #2a1333;
+}
+
+/* Hero Section */
+
+.hero {
+    min-height: 480px;
+    display: flex;
+    align-items: center;
+    padding: 70px 7%;
+    background:
+        linear-gradient(rgba(30, 15, 45, 0.68),
+        rgba(30, 15, 45, 0.68)),
+        url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1600");
+
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-text {
+    max-width: 650px;
+    color: white;
+}
+
+.small-title {
+    color: #a83b99;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.hero .small-title {
+    color: #f1a4e6;
+}
+
+.hero h1 {
+    font-size: 44px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #e99adf;
+}
+
+.hero-para {
+    font-size: 16px;
+    margin-bottom: 25px;
+    max-width: 550px;
+}
+
+.btn {
+    display: inline-block;
+    text-decoration: none;
+    background-color: #8e237f;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background-color: #5e1855;
+    transform: translateY(-3px);
+}
+
+
+/* Common Sections */
+
+.section {
+    padding: 70px 7%;
+}
+
+.center {
+    text-align: center;
+}
+
+.section h2 {
+    color: #352044;
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.sub-text {
+    color: #777;
+    margin-bottom: 35px;
+}
+
+
+/* Our Story */
+
+.story-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 45px;
+}
+
+.story-text {
+    flex: 1;
+}
+
+.story-text h2 {
+    color: #352044;
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.story-text p {
+    color: #666;
+    margin-bottom: 15px;
+}
+
+.story-image {
+    width: 42%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+
+/* Mission and Vision */
+
+.mission {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    background-color: #faf5fb;
+}
+
+.mission-box {
+    background-color: white;
+    padding: 30px;
+    width: 45%;
+    text-align: center;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(50, 20, 60, 0.08);
+}
+
+.mission-icon img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+    margin-bottom: 12px;
+}
+
+.mission-box h2 {
+    color: #8e237f;
+    margin-bottom: 12px;
+}
+
+.mission-box p {
+    color: #666;
+}
+
+
+/* Statistics */
+
+.stats {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    padding: 45px 7%;
+    background-color: #352044;
+    text-align: center;
+}
+
+.stat {
+    min-width: 150px;
+    color: white;
+}
+
+.icon img {
+    width: 65px;
+    height: 65px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.stat h2 {
+    font-size: 28px;
+    color: #f0a0e5;
+}
+
+.stat p {
+    color: white;
+}
+
+
+/* Why Choose Us */
+
+.cards {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin-top: 35px;
+}
+
+.card {
+    width: 30%;
+    min-width: 220px;
+    padding: 28px 20px;
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(50, 20, 60, 0.09);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(50, 20, 60, 0.16);
+}
+
+.card-icon img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    margin-bottom: 12px;
+}
+
+.card h3 {
+    color: #8e237f;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #666;
+    font-size: 14px;
+}
+
+
+/* Our Services */
+
+.services {
+    background-color: #faf5fb;
+}
+
+.service-cards {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+.service-card {
+    width: 23%;
+    min-width: 220px;
+    background-color: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(50, 20, 60, 0.09);
+    transition: 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-6px);
+}
+
+.service-card > img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.service-info {
+    padding: 20px;
+    text-align: left;
+}
+
+.service-info h3 {
+    color: #8e237f;
+    margin-bottom: 10px;
+}
+
+.service-info p {
+    color: #666;
+    font-size: 14px;
+}
+
+
+/* Core Values */
+
+.value-cards {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin-top: 35px;
+}
+
+.value-card {
+    width: 22%;
+    min-width: 200px;
+    padding: 25px 18px;
+    border: 1px solid #f0d8ed;
+    border-radius: 12px;
+    background-color: white;
+    transition: 0.3s;
+}
+
+.value-card:hover {
+    background-color: #faf0f8;
+    transform: translateY(-5px);
+}
+
+.value-icon img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+    margin-bottom: 10px;
+}
+
+.value-card h3 {
+    color: #8e237f;
+    margin-bottom: 10px;
+}
+
+.value-card p {
+    color: #666;
+    font-size: 14px;
+}
+
+
+/* Testimonials */
+
+.testimonials {
+    background-color: #faf5fb;
+}
+
+.review-cards {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+.review-card {
+    width: 30%;
+    min-width: 230px;
+    padding: 28px 22px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(50, 20, 60, 0.08);
+}
+
+.stars {
+    margin-bottom: 15px;
+}
+
+.stars img {
+    width: 19px;
+    height: 19px;
+    object-fit: contain;
+}
+
+.review-card p {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.review-card h3 {
+    color: #8e237f;
+}
+
+.review-card span {
+    color: #888;
+    font-size: 13px;
+}
+
+
+/* Call To Action */
+
+.cta {
+    text-align: center;
+    padding: 65px 7%;
+    background: linear-gradient(120deg, #5e1855, #a83b99);
+    color: white;
+}
+
+.cta h2 {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.cta p {
+    margin-bottom: 25px;
+}
+
+.btn-white {
+    background-color: white;
+    color: #8e237f;
+}
+
+.btn-white:hover {
+    background-color: #f5e6f2;
+    color: #5e1855;
+}
+
+
+/* Footer */
+
+.footer {
+    background-color: #2e1538;
+    color: white;
+    margin-top: 0;
+    padding-top: 40px;
+}
+
+.footer-row {
+    display: flex;
+    justify-content: space-around;
+    gap: 40px;
+    padding: 0 50px 30px;
+}
+
+.footer-about {
+    width: 35%;
+}
+
+.footer-about h3 {
+    color: rgba(188, 126, 151, 1);
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.footer-row h4 {
+    color: rgba(188, 126, 151, 1);
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.footer-about p {
+    color: white;
+    line-height: 1.8;
+    max-width: 350px;
+}
+
+.footer-links {
+    margin-right: 100px;
+    display: flex;
+    flex-direction: column;
+}
+
+.footer-links a {
+    color: white;
+    text-decoration: none;
+    margin-bottom: 10px;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+}
+
+.footer-contact p {
+    color: white;
+    margin-bottom: 10px;
+}
+
+.footer-bottom {
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 15px 0 5px;
+}
+
+.footer-bottom .copyright {
+    color: white;
+    font-size: 14px;
+    margin: 0 0 10px;
+}
+
+
+/* Back To Top Button */
+
+#topBtn {
+    display: none;
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background-color: #8e237f;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    z-index: 1000;
+    transition: 0.3s;
+}
+
+#topBtn:hover {
+    background-color: #5e1855;
+}
+
+
+/* Responsive Design */
+
+@media (max-width: 900px) {
+
+    .navbar .container-fluid {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .navbar .nav {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .story-box {
+        flex-direction: column;
+    }
+
+    .story-image {
+        width: 100%;
+    }
+
+    .mission {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .mission-box {
+        width: 100%;
+    }
+
+    .card {
+        width: 45%;
+    }
+
+    .service-card {
+        width: 45%;
+    }
+
+    .value-card {
+        width: 45%;
+    }
+
+    .review-card {
+        width: 45%;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .navbar {
+        padding: 18px 5%;
+    }
+
+    .navbar .nav {
+        gap: 5px;
+    }
+
+    .nav-item .nav-link {
+        font-size: 13px;
+        margin-left: 5px;
+    }
+
+    .hero {
+        min-height: 420px;
+        padding: 55px 6%;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .section {
+        padding: 50px 6%;
+    }
+
+    .section h2 {
+        font-size: 25px;
+    }
+
+    .story-text h2 {
+        font-size: 26px;
+    }
+
+    .story-image {
+        height: 230px;
+    }
+
+    .stats {
+        padding: 35px 5%;
+    }
+
+    .stat {
+        width: 40%;
+    }
+
+    .card,
+    .service-card,
+    .value-card,
+    .review-card {
+        width: 100%;
+    }
+
+    .cta h2 {
+        font-size: 25px;
+    }
+
+}
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-sm">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="WADproject.php">
+                Tra<span style="color: rgb(128, 0, 51)">vels</span>
+            </a>
+
+            <ul class="nav justify-content-end">
+                <li class="nav-item">
+                    <a href="WADproject.php" class="nav-link">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="packages.php" class="nav-link">Packages</a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="WADTravelsCategories.html" class="nav-link">Categories</a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="WADTravelsContact.php" class="nav-link">Contact</a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="about.html" class="nav-link active">About Us</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+
+    <!-- Hero Section -->
+    <section class="hero">
+
+        <div class="hero-text">
+
+            <p class="small-title">GET TO KNOW US</p>
+
+            <h1>Discover The World With <span>Ticket Plan</span></h1>
+
+            <p class="hero-para">
+                We make travel planning simple, enjoyable and inspiring.
+                Explore beautiful destinations and discover amazing travel
+                experiences with us.
+            </p>
+
+            <a href="packages.php" class="btn">Explore Packages</a>
+
+        </div>
+
+    </section>
+
+
+    <!-- Our Story -->
+    <section class="section story">
+
+        <div class="story-box">
+
+            <div class="story-text">
+
+                <p class="small-title">OUR STORY</p>
+
+                <h2>Making Every Journey Special</h2>
+
+                <p>
+                    Ticket Plan was created with the idea of making travel
+                    planning easier and more enjoyable. We believe that
+                    travelling is not just about visiting places but also
+                    about creating unforgettable memories.
+                </p>
+
+                <p>
+                    Our platform helps travellers explore different
+                    destinations, discover suitable packages and find
+                    inspiration for their next adventure.
+                </p>
+
+            </div>
+
+            <img
+                class="story-image"
+                src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=900"
+                alt="Traveller exploring a destination"
+            >
+
+        </div>
+
+    </section>
+
+
+    <!-- Mission and Vision -->
+    <section class="section mission">
+
+        <div class="mission-box">
+
+            <div class="mission-icon">
+                <img src="https://img.icons8.com/color/96/goal.png"
+                     alt="Mission icon">
+            </div>
+
+            <h2>Our Mission</h2>
+
+            <p>
+                Our mission is to make travel planning simple and accessible
+                by providing useful information, exciting packages and
+                travel inspiration.
+            </p>
+
+        </div>
+
+
+        <div class="mission-box">
+
+            <div class="mission-icon">
+                <img src="https://img.icons8.com/color/96/visible.png"
+                     alt="Vision icon">
+            </div>
+
+            <h2>Our Vision</h2>
+
+            <p>
+                Our vision is to become a trusted travel platform where
+                people can discover new destinations and plan memorable
+                journeys.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- Statistics -->
+    <section class="stats">
+
+        <div class="stat">
+
+            <div class="icon">
+                <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=300"
+                     alt="Travelers">
+            </div>
+
+            <h2>5,000+</h2>
+            <p>Happy Travelers</p>
+
+        </div>
+
+
+        <div class="stat">
+
+            <div class="icon">
+                <img src="https://img.icons8.com/color/96/worldwide-location.png"
+                     alt="Destinations">
+            </div>
+
+            <h2>50+</h2>
+            <p>Destinations</p>
+
+        </div>
+
+
+        <div class="stat">
+
+            <div class="icon">
+                <img src="https://img.icons8.com/color/96/trophy.png"
+                     alt="Experience">
+            </div>
+
+            <h2>10+</h2>
+            <p>Years Experience</p>
+
+        </div>
+
+
+        <div class="stat">
+
+            <div class="icon">
+                <img src="https://img.icons8.com/color/96/like.png"
+                     alt="Customer satisfaction">
+            </div>
+
+            <h2>98%</h2>
+            <p>Customer Satisfaction</p>
+
+        </div>
+
+    </section>
+
+
+    <!-- Why Choose Us -->
+    <section class="section center">
+
+        <p class="small-title">WHY CHOOSE US</p>
+
+        <h2>Why Travel With Ticket Plan?</h2>
+
+        <p class="sub-text">
+            We make your travel planning experience easier and more enjoyable.
+        </p>
+
+
+        <div class="cards">
+
+            <div class="card">
+
+                <div class="card-icon">
+                    <img src="https://img.icons8.com/color/96/discount.png"
+                         alt="Best prices">
+                </div>
+
+                <h3>Best Prices</h3>
+
+                <p>
+                    Discover travel packages at affordable and reasonable prices.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="card-icon">
+                    <img src="https://img.icons8.com/color/96/map-marker.png"
+                         alt="Destinations">
+                </div>
+
+                <h3>Top Destinations</h3>
+
+                <p>
+                    Explore beautiful and popular destinations around the world.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="card-icon">
+                    <img src="https://img.icons8.com/color/96/info.png"
+                         alt="Information">
+                </div>
+
+                <h3>Reliable Information</h3>
+
+                <p>
+                    Find useful travel information to make better travel decisions.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="card-icon">
+                    <img src="https://img.icons8.com/color/96/calendar.png"
+                         alt="Planning">
+                </div>
+
+                <h3>Easy Planning</h3>
+
+                <p>
+                    Organize your travel ideas and explore packages easily.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="card-icon">
+                    <img src="https://img.icons8.com/color/96/airplane-mode-on.png"
+                         alt="Travel inspiration">
+                </div>
+
+                <h3>Travel Inspiration</h3>
+
+                <p>
+                    Get inspired to explore new places and create memories.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="card-icon">
+                    <img src="https://img.icons8.com/color/96/customer-support.png"
+                         alt="Customer support">
+                </div>
+
+                <h3>Customer Support</h3>
+
+                <p>
+                    We aim to provide a helpful and friendly experience
+                    to our visitors.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Our Services -->
+    <section class="section center services">
+
+        <p class="small-title">WHAT WE OFFER</p>
+
+        <h2>Explore Our Services</h2>
+
+        <p class="sub-text">
+            Everything you need to discover your next travel experience.
+        </p>
+
+
+        <div class="service-cards">
+
+            <div class="service-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=700"
+                    alt="Destination discovery"
+                >
+
+                <div class="service-info">
+
+                    <h3>Destination Discovery</h3>
+
+                    <p>
+                        Explore beautiful places and discover exciting
+                        destinations around the world.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=700"
+                    alt="Travel packages"
+                >
+
+                <div class="service-info">
+
+                    <h3>Travel Packages</h3>
+
+                    <p>
+                        Find different travel packages according to your
+                        interests and preferences.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=700"
+                    alt="Travel categories"
+                >
+
+                <div class="service-info">
+
+                    <h3>Travel Categories</h3>
+
+                    <p>
+                        Discover different types of travel experiences
+                        including adventure and relaxation.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="service-card">
+
+                <img
+                    src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=700"
+                    alt="Trip planning"
+                >
+
+                <div class="service-info">
+
+                    <h3>Easy Trip Planning</h3>
+
+                    <p>
+                        Get useful ideas and information to organize
+                        your next journey.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Core Values -->
+    <section class="section center values">
+
+        <p class="small-title">WHAT WE BELIEVE IN</p>
+
+        <h2>Our Core Values</h2>
+
+        <div class="value-cards">
+
+            <div class="value-card">
+
+                <div class="value-icon">
+                    <img src="https://img.icons8.com/color/96/like.png"
+                         alt="Customer first">
+                </div>
+
+                <h3>Customer First</h3>
+
+                <p>
+                    We focus on understanding and supporting our visitors.
+                </p>
+
+            </div>
+
+
+            <div class="value-card">
+
+                <div class="value-icon">
+                    <img src="https://img.icons8.com/color/96/handshake.png"
+                         alt="Honesty">
+                </div>
+
+                <h3>Honesty</h3>
+
+                <p>
+                    We believe in providing clear and helpful information.
+                </p>
+
+            </div>
+
+
+            <div class="value-card">
+
+                <div class="value-icon">
+                    <img src="https://img.icons8.com/color/96/medal.png"
+                         alt="Quality">
+                </div>
+
+                <h3>Quality</h3>
+
+                <p>
+                    We aim to make every visitor's experience valuable.
+                </p>
+
+            </div>
+
+
+            <div class="value-card">
+
+                <div class="value-icon">
+                    <img src="https://img.icons8.com/color/96/compass.png"
+                         alt="Adventure">
+                </div>
+
+                <h3>Adventure</h3>
+
+                <p>
+                    We encourage people to explore new places and experiences.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Testimonials -->
+    <section class="section center testimonials">
+
+        <p class="small-title">TESTIMONIALS</p>
+
+        <h2>What People Say About Us</h2>
+
+        <p class="sub-text">
+            Experiences and feedback from our visitors.
+        </p>
+
+
+        <div class="review-cards">
+
+            <div class="review-card">
+
+                <div class="stars">
+                    <img src="https://img.icons8.com/color/48/star.png" alt="Star">
+                    <img src="https://img.icons8.com/color/48/star.png" alt="Star">
+                    <img src="https://img.icons8.com/color/48/star.png" alt="Star">
+                    <img src="https://img.icons8.com/color/48/star.png" alt="Star">
+                    <img src="https://img.icons8.com/color/48/star.png" alt="Star">
+                </div>
+
+                <p>
+                    "Ticket Plan made it easy for me to explore different
+                    destinations and find travel inspiration."
+                </p>
+
+                <h3>Sarah Ahmed</h3>
+
+                <span>Traveler</span>
+
+            </div>
+
+
+            <div class="review-card">
+
+                <div class="stars">
+                    <img src="https://img.icons8.com/color/48/star.png" alt="Star">
+                    <img src="https://img.icons8.com/color/48/star.png" alt="Star">
+                    <img src="https://img.icons8.com/color/48/star.png" alt="Star">
+                    <img src="https://img.icons8.com/color/48/star.png" alt="Star">
+                    <img src="https://img.icons8.com/color/48/star.png" alt="Star">
+                </div>
+
+                <p>
+                    "The website is simple to use and helped me discover
+                    some amazing places for my next trip."
+                </p>
+
+                <h3>Ali Hassan</h3>
+
+                <span>Traveler</span>
+
+            </div>
+
+
+            <div class="review-card">
+
+                <div class="stars">
+                    <img src="https://img.icons8.com/color/48/star.png" alt="Star">
+                    <img src="https://img.icons8.com/color/48/star.png" alt="Star">
+                    <img src="https://img.icons8.com/color/48/star.png" alt="Star">
+                    <img src="https://img.icons8.com/color/48/star.png" alt="Star">
+                    <img src="https://img.icons8.com/color/48/star.png" alt="Star">
+                </div>
+
+                <p>
+                    "I really like how the website presents travel
+                    packages and different destination ideas."
+                </p>
+
+                <h3>Fatima Khan</h3>
+
+                <span>Traveler</span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Call To Action -->
+    <section class="cta">
+
+        <h2>Ready For Your Next Adventure?</h2>
+
+        <p>
+            Explore amazing destinations and find the perfect travel
+            package for your next journey.
+        </p>
+
+        <a href="packages.php" class="btn btn-white">
+            View Packages
+        </a>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <div class="footer-row">
+
+            <div class="footer-about">
+
+                <h3>Ticket Plan</h3>
+
+                <p>
+                    Explore beautiful destinations around the world with us
+                    and make every journey unforgettable.
+                </p>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h4>Quick Links</h4>
+
+                <a href="WADproject.php">Home</a>
+                <a href="packages.php">Packages</a>
+                <a href="WADTravelsCategories.html">Categories</a>
+                <a href="about.html">About Us</a>
+                <a href="WADTravelsContact.php">Contact Us</a>
+
+            </div>
+
+
+            <div class="footer-contact">
+
+                <h4>Contact Us</h4>
+
+                <p>Email: info@travels.com</p>
+                <p>Phone: +92 300 1234567</p>
+                <p>Location: Islamabad, Pakistan</p>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p class="copyright">
+                &copy; 2026 Ticket Plan. All rights reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- Back to Top Button -->
+    <button id="topBtn">Back to Top ↑</button>
+
+
+    <!-- JavaScript -->
+    <script>
+
+        let topBtn = document.getElementById("topBtn");
+
+        window.addEventListener("scroll", function() {
+
+            if (window.scrollY > 300) {
+                topBtn.style.display = "block";
+            } else {
+                topBtn.style.display = "none";
+            }
+
+        });
+
+        topBtn.addEventListener("click", function() {
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        });
+
+    </script>
+
+
+</body>
+</html>

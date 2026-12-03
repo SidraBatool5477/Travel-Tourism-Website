@@ -1,0 +1,922 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Categories | Travels</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: #333;
+    background: #efe3f5;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+}
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 700;
+}
+
+/* Navbar */
+.navbar {
+    background: #fff;
+    padding: 10px 4%;
+}
+
+.navbar .container-fluid {
+    flex-wrap: wrap;
+}
+
+.navbar-brand {
+    color: #2a1333;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.navbar-brand:hover {
+    color: #2a1333;
+}
+
+.nav-item .nav-link {
+    color: #333;
+    font-size: 15px;
+    font-weight: bold;
+    margin-left: 15px;
+}
+
+.nav-item .nav-link:hover,
+.nav-item .nav-link.active {
+    color: #2a1333;
+}
+
+/* Categories */
+.wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 24px 56px;
+}
+
+.small-heading {
+    color: #a8268a;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+}
+
+.cat-heading h1 {
+    color: #48205d;
+    font-size: 40px;
+    margin-bottom: 8px;
+}
+
+.cat-heading > p:last-child {
+    color: #6b5a75;
+    margin-bottom: 32px;
+}
+
+.layout {
+    display: flex;
+    gap: 28px;
+    align-items: flex-start;
+}
+
+/* Filter */
+.filter-box {
+    width: 280px;
+    flex: none;
+    background: #fff;
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 4px 20px rgba(50,20,60,.08);
+}
+
+.filter-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+.filter-top h2 {
+    font-size: 22px;
+    color: #281538;
+}
+
+.reset {
+    color: #a8268a;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.filter-box label {
+    display: block;
+    font-weight: bold;
+    font-size: 15px;
+    color: #281538;
+    margin: 20px 0 8px;
+}
+
+.filter-box input,
+.filter-box select {
+    width: 100%;
+    height: 46px;
+    border: 1px solid #ddd0e4;
+    border-radius: 10px;
+    padding: 0 14px;
+    font-family: inherit;
+    font-size: 14px;
+    color: #444;
+    background: #fff;
+}
+
+.apply-btn {
+    width: 100%;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 7px;
+    background: linear-gradient(135deg,#702b8d,#d633a6);
+    color: #fff;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+    margin-top: 26px;
+}
+
+.apply-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(112,43,141,.25);
+}
+
+.results {
+    flex: 1;
+    min-width: 0;
+}
+
+.results h2 {
+    font-size: 22px;
+    color: #281538;
+    margin-bottom: 20px;
+}
+
+/* Country Cards */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 24px;
+}
+
+.country-card,
+.city-card {
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(50,20,60,.1);
+    transition: .3s;
+}
+
+.country-card:hover,
+.city-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(50,20,60,.16);
+}
+
+.country-img {
+    position: relative;
+    height: 190px;
+    display: flex;
+    align-items: flex-end;
+    padding: 16px;
+    background-size: cover;
+    background-position: center;
+}
+
+.country-name {
+    color: #fff;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.fav {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 50%;
+    background: #fff;
+    color: #702b8d;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.fav.saved {
+    color: #d633a6;
+}
+
+.country-body,
+.city-body {
+    padding: 18px 20px 22px;
+}
+
+.country-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+.country-row h3,
+.city-body h3 {
+    font-size: 22px;
+    color: #48205d;
+}
+
+.days {
+    font-size: 13px;
+    font-weight: bold;
+    color: #6b5a75;
+}
+
+.cities-count {
+    margin: 4px 0 12px;
+    font-size: 14px;
+    color: #6b5a75;
+}
+
+.cities {
+    list-style: none;
+    padding-left: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.cities li,
+.city-tag {
+    background: #f8e8f5;
+    color: #7d1f66;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 6px 12px;
+    border-radius: 20px;
+}
+
+.view-link,
+.back-link {
+    color: #a8268a;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.view-link:hover,
+.back-link:hover {
+    color: #57216e;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 18px;
+}
+
+.no-results {
+    display: none;
+    text-align: center;
+    background: #fff;
+    color: #6b5a75;
+    padding: 30px;
+    border-radius: 14px;
+    margin-top: 10px;
+}
+
+/* City View */
+#cityView {
+    display: none;
+}
+
+.city-img {
+    position: relative;
+    height: 220px;
+    background: linear-gradient(135deg,#702b8d,#d633a6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.city-img span {
+    color: #fff;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.city-img img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.city-body h3 {
+    margin-bottom: 8px;
+}
+
+.city-tag {
+    display: inline-block;
+    margin-bottom: 10px;
+    padding: 5px 12px;
+}
+
+.city-body p {
+    color: #6b5a75;
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+/* Footer */
+.footer {
+    background: #2e1538;
+    color: #fff;
+    padding-top: 40px;
+}
+
+.footer-row {
+    display: flex;
+    justify-content: space-around;
+    gap: 40px;
+    padding: 0 50px 30px;
+}
+
+.footer-about {
+    width: 35%;
+}
+
+.footer-about h3 {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.footer-about p {
+    line-height: 1.8;
+    max-width: 350px;
+}
+
+.footer-row h4 {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.footer-links {
+    margin-right: 100px;
+    display: flex;
+    flex-direction: column;
+}
+
+.footer-links a {
+    color: #fff;
+    margin-bottom: 10px;
+    cursor: pointer;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+}
+
+.footer-contact p {
+    margin-bottom: 10px;
+}
+
+.footer-bottom {
+    text-align: center;
+    border-top: 1px solid rgba(255,255,255,.3);
+    padding: 15px 0 5px;
+}
+
+/* Responsive */
+@media(max-width:1000px) {
+    .grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+}
+
+@media(max-width:800px) {
+    .layout,
+    .footer-row {
+        flex-direction: column;
+    }
+
+    .filter-box,
+    .footer-about {
+        width: 100%;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-row {
+        padding: 0 25px 30px;
+    }
+
+    .footer-links {
+        margin-right: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navigation Bar -->
+<nav class="navbar navbar-expand-sm">
+    <div class="container-fluid">
+
+        <a class="navbar-brand" href="WADproject.php">
+            Tra<span style="color: rgb(128, 0, 51)">vels</span>
+        </a>
+
+        <ul class="nav justify-content-end">
+            <li class="nav-item">
+                <a href="WADproject.php" class="nav-link">Home</a>
+            </li>
+
+            <li class="nav-item">
+                <a href="packages.php" class="nav-link">Packages</a>
+            </li>
+
+            <li class="nav-item">
+                <a href="WADTravelsCategories.html" class="nav-link active">Categories</a>
+            </li>
+
+            <li class="nav-item">
+                <a href="WADTravelsContact.php" class="nav-link">Contact</a>
+            </li>
+
+            <li class="nav-item">
+                <a href="about.html" class="nav-link">About Us</a>
+            </li>
+        </ul>
+
+    </div>
+</nav>
+
+<!-- Categories Page -->
+<main>
+    <div class="wrap">
+
+        <div id="categoryView">
+
+            <div class="cat-heading">
+                <p class="small-heading">EXPLORE BY COUNTRY</p>
+                <h1>Travel Categories</h1>
+                <p>Pick a country and discover the best cities to visit.</p>
+            </div>
+
+            <div class="layout">
+
+                <!-- Filter Section -->
+                <aside class="filter-box">
+
+                    <div class="filter-top">
+                        <h2>Filter Results</h2>
+                        <a href="#" class="reset" id="resetBtn">Reset</a>
+                    </div>
+
+                    <label for="search">Search</label>
+                    <input type="search" id="search" placeholder="Search country or city">
+
+                    <label for="duration">Duration</label>
+                    <select id="duration">
+                        <option value="any">Any Duration</option>
+                        <option value="3-5">3-5 days</option>
+                        <option value="7">7 days</option>
+                    </select>
+
+                    <label for="season">Season</label>
+                    <select id="season">
+                        <option value="any">Any Season</option>
+                        <option value="spring">Spring</option>
+                        <option value="summer">Summer</option>
+                        <option value="autumn">Autumn</option>
+                        <option value="winter">Winter</option>
+                    </select>
+
+                    <button type="button" class="apply-btn" id="applyBtn">
+                        Apply Filter
+                    </button>
+
+                </aside>
+
+                <!-- Country Results -->
+                <section class="results">
+
+                    <h2 id="resultCount">Showing 6 results</h2>
+
+                    <div class="grid" id="countryGrid"></div>
+
+                    <p class="no-results" id="noResults">
+                        No results found. Try a different search or reset the filters.
+                    </p>
+
+                </section>
+
+            </div>
+        </div>
+
+        <!-- Cities View -->
+        <div id="cityView">
+
+            <div class="cat-heading">
+
+                <a class="back-link" id="backBtn">
+                    &larr; Back to Categories
+                </a>
+
+                <p class="small-heading">EXPLORE THE CITIES</p>
+
+                <h1 id="countryTitle">Cities</h1>
+
+                <p id="countryIntro"></p>
+
+            </div>
+
+            <div class="grid" id="cityGrid"></div>
+
+        </div>
+
+    </div>
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+
+    <div class="footer-row">
+
+        <div class="footer-about">
+
+            <h3 style="color: rgba(188, 126, 151, 1);">
+                Travels
+            </h3>
+
+            <p>
+                Explore beautiful destinations around the world with us and make every journey unforgettable.
+            </p>
+
+        </div>
+
+        <div class="footer-links">
+
+            <h4 style="color: rgba(188, 126, 151, 1);">
+                Quick Links
+            </h4>
+
+            <a href="WADproject.php">Home</a>
+            <a href="packages.php">Packages</a>
+            <a href="WADTravelsCategories.html">Categories</a>
+            <a href="about.html">About Us</a>
+            <a href="WADTravelsContact.php">Contact</a>
+
+        </div>
+
+        <div class="footer-contact">
+
+            <h4 style="color: rgba(188, 126, 151, 1);">
+                Contact Us
+            </h4>
+
+            <p>Email: info@travels.com</p>
+            <p>Phone: +92 300 1234567</p>
+            <p>Location: Islamabad, Pakistan</p>
+
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>&copy; <span id="year">2026</span> Travels. All rights reserved.</p>
+    </div>
+
+</footer>
+
+<script>
+
+// ===== DATA: IMAGE, SEASONS, AND CITIES =====
+
+var P = "https://i.pinimg.com/";
+
+var data = {
+
+    pakistan: {
+        name: "Pakistan",
+        img: "736x/01/aa/99/01aa9948c6790b1234a6b1c594c4c680.jpg",
+        seasons: ["spring", "summer", "autumn"],
+        intro: "From historic Lahore to the mountains of Hunza, discover the best of Pakistan.",
+        cities: [
+            ["Lahore", "736x/01/aa/99/01aa9948c6790b1234a6b1c594c4c680.jpg", "Mughal Heritage", "Badshahi Mosque, Lahore Fort and lively food streets."],
+            ["Islamabad", "1200x/21/26/5f/21265fa5995bcd3866243cdec09e74ff.jpg", "Green Capital", "A calm city at the foot of the Margalla Hills."],
+            ["Karachi", "1200x/b4/02/4b/b4024b115e9131fab386c60a09b8d1ae.jpg", "Seaside Metropolis", "A busy port city with beaches and street food."],
+            ["Hunza", "736x/63/39/5b/63395b246160f0cff7828b580ab20315.jpg", "Mountain Paradise", "A valley of apricot orchards and snowy peaks."],
+            ["Murree", "736x/af/a7/bc/afa7bcccad89b1e2ed997fe557c7384f.jpg", "Snowy Hill Station", "A cool, pine-covered retreat near Islamabad."]
+        ]
+    },
+
+    india: {
+        name: "India",
+        img: "1200x/07/1d/3b/071d3b4a5ebb658209e103bcb56a4fae.jpg",
+        seasons: ["spring", "autumn", "winter"],
+        intro: "Palaces, monuments, beaches and busy cities in one colourful country.",
+        cities: [
+            ["Delhi", "736x/8a/b2/5a/8ab25a931b0a63de51f6b14b6788fc75.jpg", "Historic Capital", "Red Fort, India Gate and busy markets."],
+            ["Agra", "736x/da/47/f8/da47f872bdd9c38138144dd32c1f1289.jpg", "City of Taj", "Home of the Taj Mahal, a wonder of the world."],
+            ["Jaipur", "736x/a3/5c/e4/a35ce43857a547117c639a61b2df546e.jpg", "The Pink City", "Royal palaces, hilltop forts and bazaars."],
+            ["Goa", "1200x/94/69/67/946967baf021e45401cc036eb159ca9e.jpg", "Sun and Sand", "Golden beaches and fresh seafood."],
+            ["Mumbai", "736x/2c/54/3d/2c543d337100766bef06aa6440263fc4.jpg", "City of Dreams", "Gateway of India and Marine Drive."]
+        ]
+    },
+
+    italy: {
+        name: "Italy",
+        img: "736x/b3/2a/eb/b32aeb72cef305cf96cb12a39c143fff.jpg",
+        seasons: ["spring", "summer", "autumn", "winter"],
+        intro: "Ancient history, world-famous art and some of the best food on Earth.",
+        cities: [
+            ["Rome", "736x/1a/c5/13/1ac51336419c2325d65376d8b1eb81eb.jpg", "Eternal City", "The Colosseum, Roman Forum and the Vatican."],
+            ["Venice", "736x/b2/25/79/b2257958c961c2c1dca14f68b3a22389.jpg", "City of Canals", "Gondola rides and historic bridges."],
+            ["Florence", "1200x/bf/3b/05/bf3b0596f3b126b47df976f03f3efe29.jpg", "Renaissance Beauty", "The Duomo and the Uffizi Gallery."],
+            ["Milan", "736x/9a/ca/ac/9acaac16fd5b55f10032375eb78b7bdd.jpg", "Fashion Capital", "A Gothic cathedral and designer shops."],
+            ["Naples", "1200x/69/2d/4f/692d4f51851db73704886d1d4ab94c3b.jpg", "Pizza and Pompeii", "A lively city near Mount Vesuvius."]
+        ]
+    },
+
+    france: {
+        name: "France",
+        img: "736x/b8/2e/33/b82e332473712b0f1b56b5b331970d5b.jpg",
+        seasons: ["spring", "summer", "autumn", "winter"],
+        intro: "Romantic cities, sunny coastlines and famous food and wine.",
+        cities: [
+            ["Paris", "736x/b8/2e/33/b82e332473712b0f1b56b5b331970d5b.jpg", "City of Lights", "The Eiffel Tower, the Louvre and cafes."],
+            ["Nice", "736x/3d/a2/37/3da2371ff685f63914ee27b56e16601b.jpg", "Riviera Charm", "A sunny pebble beach and seafront walks."],
+            ["Lyon", "1200x/da/6a/e1/da6ae1f1ad07a45f7ee9431c619541c7.jpg", "Food Capital", "Traditional restaurants and a lovely old town."],
+            ["Marseille", "1200x/6e/38/8d/6e388d5eee6f0f30f0ceaa2e85719788.jpg", "Port of Colour", "A historic harbour with rocky coves."],
+            ["Bordeaux", "736x/0d/15/06/0d15066e4a434f9640a1d07e8dca67b1.jpg", "Wine Country", "An elegant riverfront city of old squares."]
+        ]
+    },
+
+    turkiye: {
+        name: "Turkiye",
+        img: "1200x/8c/1d/9f/8c1d9f1d5f95be59204c800ffd9df2f9.jpg",
+        seasons: ["spring", "summer", "winter"],
+        intro: "Where east meets west, with ancient ruins, beaches and magical landscapes.",
+        cities: [
+            ["Istanbul", "1200x/1c/9a/76/1c9a76c00186e2b5e42ddcc176041540.jpg", "Two Continents", "Hagia Sophia, Blue Mosque and Grand Bazaar."],
+            ["Cappadocia", "736x/b9/c8/4b/b9c84b18197da5cf59accfc8237f37e3.jpg", "Fairy Chimneys", "Cave hotels and sunrise balloon rides."],
+            ["Antalya", "736x/e9/59/27/e9592761291c8ca0b73f0dd69f5ea906.jpg", "Turquoise Coast", "Beaches, an old harbour and ancient ruins."],
+            ["Ankara", "736x/4a/f9/c0/4af9c0dadb6ba868a0546545a3a9923e.jpg", "Modern Capital", "Ataturk's Mausoleum and fine museums."],
+            ["Pamukkale", "736x/3b/5f/bc/3b5fbc2e534a77725baff20d654f28fa.jpg", "White Terraces", "Warm mineral pools beside ancient Hierapolis."]
+        ]
+    },
+
+    canada: {
+        name: "Canada",
+        img: "736x/28/50/af/2850af6772b40e8fb8efa44e20f113e0.jpg",
+        seasons: ["summer", "autumn", "winter"],
+        intro: "Big cities, snowy mountains and some of the most beautiful lakes in the world.",
+        cities: [
+            ["Toronto", "736x/03/d0/d4/03d0d47b1c7f0e7ddd43275c0913f278.jpg", "Skyline City", "The CN Tower and Niagara Falls nearby."],
+            ["Vancouver", "1200x/78/dc/ec/78dcec09db9f8c85b29574d173eb928a.jpg", "Mountains and Sea", "Stanley Park, hiking and skiing."],
+            ["Banff", "736x/e9/39/1d/e9391df68049598ee1330cbe9715e9ad.jpg", "Rocky Mountain Views", "Turquoise lakes like Lake Louise."],
+            ["Montreal", "736x/70/2d/f6/702df64f37a3e4e292e8dd2758521c40.jpg", "European Flavour", "An old town, cafes, festivals and street art."],
+            ["Quebec City", "736x/1f/62/35/1f623589a521d116101c6de15d3cedac.jpg", "Old-World Charm", "Cobblestone streets and Chateau Frontenac."]
+        ]
+    }
+
+};
+
+// ===== BUILD COUNTRY CARDS =====
+
+var grid = document.getElementById("countryGrid");
+
+Object.keys(data).forEach(function(k) {
+
+    var c = data[k];
+
+    var chips = c.cities.map(function(x) {
+        return "<li>" + x[0] + "</li>";
+    }).join("");
+
+    var card = document.createElement("article");
+
+    card.className = "country-card";
+    card.setAttribute("data-key", k);
+    card.setAttribute("data-duration", "7");
+
+    card.innerHTML =
+        '<div class="country-img" style="background-image:url(' + P + c.img + ')">' +
+        '<span class="country-name">' + c.name + '</span>' +
+        '<button type="button" class="fav" aria-label="Save ' + c.name + '">&#9825;</button>' +
+        '</div>' +
+        '<div class="country-body">' +
+        '<div class="country-row">' +
+        '<h3>' + c.name + '</h3>' +
+        '<span class="days">7 days</span>' +
+        '</div>' +
+        '<p class="cities-count">5 cities to explore</p>' +
+        '<ul class="cities">' + chips + '</ul>' +
+        '<a href="#" class="view-link">View ' + c.name + ' cities</a>' +
+        '</div>';
+
+    grid.appendChild(card);
+
+});
+
+// ===== FILTER =====
+
+var searchBox = document.getElementById("search");
+var durationSel = document.getElementById("duration");
+var seasonSel = document.getElementById("season");
+var cards = document.querySelectorAll(".country-card");
+
+function filterCards() {
+
+    var text = searchBox.value.toLowerCase().trim();
+    var duration = durationSel.value;
+    var season = seasonSel.value;
+
+    var count = 0;
+
+    cards.forEach(function(card) {
+
+        var c = data[card.getAttribute("data-key")];
+
+        var all = (
+            c.name + " " +
+            c.cities.map(function(x) {
+                return x[0];
+            }).join(" ")
+        ).toLowerCase();
+
+        var ok =
+            all.includes(text) &&
+            (duration === "any" || duration === card.getAttribute("data-duration")) &&
+            (season === "any" || c.seasons.includes(season));
+
+        card.style.display = ok ? "" : "none";
+
+        if (ok) {
+            count++;
+        }
+
+    });
+
+    document.getElementById("resultCount").textContent =
+        "Showing " + count + (count === 1 ? " result" : " results");
+
+    document.getElementById("noResults").style.display =
+        count === 0 ? "block" : "none";
+}
+
+searchBox.addEventListener("input", filterCards);
+durationSel.addEventListener("change", filterCards);
+seasonSel.addEventListener("change", filterCards);
+
+document.getElementById("applyBtn").addEventListener("click", filterCards);
+
+document.getElementById("resetBtn").addEventListener("click", function(e) {
+
+    e.preventDefault();
+
+    searchBox.value = "";
+    durationSel.value = "any";
+    seasonSel.value = "any";
+
+    filterCards();
+
+});
+
+// ===== FAVOURITE BUTTONS AND VIEW CITIES =====
+
+grid.addEventListener("click", function(e) {
+
+    var fav = e.target.closest(".fav");
+
+    if (fav) {
+
+        var on = fav.classList.toggle("saved");
+
+        fav.innerHTML = on ? "&#9829;" : "&#9825;";
+
+        return;
+    }
+
+    var link = e.target.closest(".view-link");
+
+    if (link) {
+
+        e.preventDefault();
+
+        showCities(
+            link.closest(".country-card").getAttribute("data-key")
+        );
+
+    }
+
+});
+
+// ===== CITY VIEW =====
+
+function showCities(k) {
+
+    var c = data[k];
+
+    var out = document.getElementById("cityGrid");
+
+    document.getElementById("countryTitle").textContent =
+        "Cities in " + c.name;
+
+    document.getElementById("countryIntro").textContent = c.intro;
+
+    out.innerHTML = "";
+
+    c.cities.forEach(function(x) {
+
+        var card = document.createElement("article");
+
+        card.className = "city-card";
+
+        card.innerHTML =
+            '<div class="city-img">' +
+            '<span>' + x[0] + '</span>' +
+            '<img src="' + P + x[1] + '" alt="' + x[0] + '" onerror="this.style.display=\'none\'">' +
+            '</div>' +
+            '<div class="city-body">' +
+            '<h3>' + x[0] + '</h3>' +
+            '<span class="city-tag">' + x[2] + '</span>' +
+            '<p>' + x[3] + '</p>' +
+            '</div>';
+
+        out.appendChild(card);
+
+    });
+
+    document.getElementById("categoryView").style.display = "none";
+    document.getElementById("cityView").style.display = "block";
+
+    document.title = c.name + " Cities | Travels";
+
+    window.scrollTo(0, 0);
+
+}
+
+// ===== BACK TO CATEGORIES =====
+
+function closeCities() {
+
+    document.getElementById("cityView").style.display = "none";
+    document.getElementById("categoryView").style.display = "block";
+
+}
+
+document.getElementById("backBtn").addEventListener("click", function() {
+
+    closeCities();
+
+    document.title = "Categories | Travels";
+
+    window.scrollTo(0, 0);
+
+});
+
+// ===== START =====
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+</script>
+
+</body>
+</html>

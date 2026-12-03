@@ -1,0 +1,334 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Türkiye | Travels</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: #33283a;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding: 18px 6%;
+            background: white;
+            box-shadow: 0 2px 10px #ddd;
+        }
+
+        .brand {
+            font-size: 28px;
+            font-weight: bold;
+            color: #2B124C;
+            text-decoration: none;
+        }
+
+        .brand span {
+            color: #800033;
+        }
+
+        .navlinks {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .navlinks a {
+            color: #333;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .navlinks a:hover {
+            color: #800033;
+        }
+
+        .heading {
+            text-align: center;
+            padding: 110px 20px;
+            color: white;
+            background:
+                linear-gradient(120deg, rgba(43,18,76,.70), rgba(128,0,51,.60)),
+                url("https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=1600&q=85") center;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .heading h1 {
+            font-size: 48px;
+            margin: 10px 0;
+        }
+
+        .heading p {
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        main {
+            max-width: 1150px;
+            margin: auto;
+            padding: 35px 20px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #542078;
+        }
+
+        .intro {
+            text-align: center;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        .places {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .card {
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 5px 18px #ddd;
+            background: white;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .card-content {
+            padding: 18px;
+        }
+
+        .card h3 {
+            color: #542078;
+        }
+
+        .card p {
+            line-height: 1.6;
+        }
+
+        .info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 35px;
+        }
+
+        .info-card {
+            padding: 22px;
+            border-radius: 12px;
+            background: #f8f3fa;
+        }
+
+        .info-card h3 {
+            color: #542078;
+        }
+
+        .info-card li,
+        .info-card p {
+            line-height: 1.8;
+        }
+
+        .contact {
+            margin-top: 35px;
+            padding: 30px;
+            text-align: center;
+            color: white;
+            border-radius: 14px;
+            background: linear-gradient(120deg, #2B124C, #792D91, #D32FA5);
+        }
+
+        .contact h2 {
+            color: white;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 12px 22px;
+            margin-top: 10px;
+            background: white;
+            color: #542078;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 5px 12px rgba(0,0,0,0.2);
+        }
+
+        footer {
+            margin-top: 20px;
+            padding: 22px;
+            text-align: center;
+            background: #2e1538;
+            color: white;
+            line-height: 1.8;
+        }
+
+        footer a {
+            color: #f2c7e7;
+        }
+
+        @media(max-width:760px) {
+            .navbar {
+                flex-direction: column;
+            }
+
+            .places,
+            .info {
+                grid-template-columns: 1fr;
+            }
+
+            .heading {
+                padding: 80px 20px;
+            }
+
+            .heading h1 {
+                font-size: 34px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a class="brand" href="WADproject.php">Tra<span>vels</span></a>
+
+        <div class="navlinks">
+            <a href="WADproject.php">Home</a>
+            <a href="packages.php">Packages</a>
+            <a href="WADTravelsCategories.html">Categories</a>
+            <a href="WADTravelsContact.php">Contact</a>
+            <a href="about.html">About Us</a>
+        </div>
+    </nav>
+
+    <header class="heading">
+        <p>EXPLORE THE WORLD WITH TRAVELS</p>
+        <h1>Discover Türkiye</h1>
+        <p>Experience historic mosques, colorful bazaars and extraordinary landscapes.</p>
+    </header>
+
+    <main>
+
+        <h2>Welcome to Türkiye</h2>
+        <p class="intro">
+            Türkiye connects Europe and Asia and offers a unique mix of history,
+            culture, coastal scenery and traditional cuisine. Explore its famous
+            cities and natural wonders.
+        </p>
+
+        <h2>Top Places to Visit</h2>
+
+        <div class="places">
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=900&q=85" alt="Istanbul skyline">
+                <div class="card-content">
+                    <h3>Istanbul</h3>
+                    <p>Discover historic architecture, the Bosphorus waterfront, mosques and lively bazaars.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1570939274717-7eda259b50ed?auto=format&fit=crop&w=900&q=85" alt="Cappadocia balloons">
+                <div class="card-content">
+                    <h3>Cappadocia</h3>
+                    <p>See unusual rock formations, cave dwellings and colorful hot-air balloons in the sky.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1503640538573-148065ba4904?auto=format&fit=crop&w=900&q=85" alt="Turkish coast">
+                <div class="card-content">
+                    <h3>Antalya</h3>
+                    <p>Enjoy Mediterranean beaches, scenic coastal views and the historic old town.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="info">
+
+            <div class="info-card">
+                <h3>Local Food to Try</h3>
+                <ul>
+                    <li>Kebabs</li>
+                    <li>Baklava</li>
+                    <li>Menemen</li>
+                    <li>Turkish delight</li>
+                </ul>
+            </div>
+
+            <div class="info-card">
+                <h3>Best Time to Visit</h3>
+                <p>April to May and September to October are often pleasant for sightseeing in many regions.</p>
+            </div>
+
+            <div class="info-card">
+                <h3>Sample 5-Day Plan</h3>
+                <ol>
+                    <li>Explore Istanbul.</li>
+                    <li>Visit historic landmarks and bazaars.</li>
+                    <li>Travel to Cappadocia.</li>
+                    <li>Enjoy the landscapes and local culture.</li>
+                    <li>Relax and try traditional food.</li>
+                </ol>
+            </div>
+
+            <div class="info-card">
+                <h3>Travel Tips</h3>
+                <ul>
+                    <li>Check transport schedules between cities.</li>
+                    <li>Dress respectfully at religious sites.</li>
+                    <li>Carry comfortable walking shoes.</li>
+                    <li>Confirm balloon tour conditions before booking.</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="contact">
+            <h2>Ready to Explore Türkiye?</h2>
+            <p>Plan your next journey with Travels.</p>
+            <a href="WADTravelsContact.php" class="button">Contact Us</a>
+        </div>
+
+    </main>
+
+    <footer>
+        <p><strong>Travels</strong> — Explore beautiful destinations around the world.</p>
+        <p>&copy; 2026 Travels. All rights reserved.</p>
+        <a href="WADproject.php">Back to Home</a>
+    </footer>
+
+</body>
+</html>
